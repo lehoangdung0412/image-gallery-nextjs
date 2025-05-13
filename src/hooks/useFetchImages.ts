@@ -4,16 +4,11 @@ import { imagesTab } from "@/constants";
 export const useFetchImages = (
     category: string,
     currentTab: string,
-    loading: boolean,
-    setLoading: React.Dispatch<React.SetStateAction<boolean>>,
     setImages: React.Dispatch<React.SetStateAction<string[]>>,
     setHasMore: React.Dispatch<React.SetStateAction<boolean>>,
 ) => {
     const fetchImages = useCallback(
         async (pageNum: number) => {
-            if (loading) return;
-            setLoading(true);
-
             try {
                 if (currentTab !== imagesTab) return;
 
@@ -29,8 +24,6 @@ export const useFetchImages = (
                 setHasMore(paginatedImages.length === imagesPerPage);
             } catch (error) {
                 console.error("Error fetching images:", error);
-            } finally {
-                setLoading(false);
             }
         },
         [category, currentTab],

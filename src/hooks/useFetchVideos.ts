@@ -4,16 +4,11 @@ import { videosTab } from "@/constants";
 export const useFetchVideos = (
     category: string,
     currentTab: string,
-    loading: boolean,
-    setLoading: React.Dispatch<React.SetStateAction<boolean>>,
     setVideos: React.Dispatch<React.SetStateAction<string[]>>,
     setHasMore: React.Dispatch<React.SetStateAction<boolean>>,
 ) => {
     const fetchVideos = useCallback(
         async (pageNum: number) => {
-            if (loading) return;
-            setLoading(true);
-
             try {
                 if (currentTab !== videosTab) return;
 
@@ -30,8 +25,6 @@ export const useFetchVideos = (
                 setHasMore(paginatedVideos.length === videosPerPage);
             } catch (error) {
                 console.error("Error fetching videos:", error);
-            } finally {
-                setLoading(false);
             }
         },
         [category, currentTab],

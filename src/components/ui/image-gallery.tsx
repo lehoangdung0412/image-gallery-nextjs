@@ -1,13 +1,14 @@
-import { useState, useEffect, useCallback, useRef } from "react";
+import { useState, useEffect, useCallback, useRef, JSX } from "react";
 import InfiniteScroll from "react-infinite-scroll-component";
 import Masonry from "react-masonry-css";
-import { Box, Text, Image, Center } from "@chakra-ui/react";
+import { Box, Text, Center } from "@chakra-ui/react";
 import { imagesTab, videosTab } from "@/constants";
 import { useFetchImages } from "@/hooks/useFetchImages";
 import { useFetchVideos } from "@/hooks/useFetchVideos";
 import { useScrollHandler } from "@/hooks/useScrollHandler";
 import { useVideoControl } from "@/hooks/useVideoControl";
 import Overlay from "@/components/ui/overlay";
+import { motion } from "framer-motion";
 
 // Loader Component (3 dots)
 const Loader = () => (
@@ -36,7 +37,6 @@ interface ImageGalleryProps {
 export const ImageGallery = ({ category, currentTab, isWideScreen }: ImageGalleryProps) => {
     const [images, setImages] = useState<string[]>([]);
     const [videos, setVideos] = useState<string[]>([]);
-    const [loading, setLoading] = useState<boolean>(false);
     const [page, setPage] = useState<number>(1);
     const [hasMore, setHasMore] = useState<boolean>(true);
     const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
@@ -106,8 +106,8 @@ export const ImageGallery = ({ category, currentTab, isWideScreen }: ImageGaller
     const canGoPrev = selectedIndex !== null && selectedIndex > 0;
     const canGoNext = selectedIndex !== null && selectedIndex < mediaList.length - 1;
 
-    const { fetchImages } = useFetchImages(category, currentTab, loading, setLoading, setImages, setHasMore);
-    const { fetchVideos } = useFetchVideos(category, currentTab, loading, setLoading, setVideos, setHasMore);
+    const { fetchImages } = useFetchImages(category, currentTab, setImages, setHasMore);
+    const { fetchVideos } = useFetchVideos(category, currentTab, setVideos, setHasMore);
 
     const getTopMostVideoIndex = useCallback(() => {
         let closestIndex: number | null = null;
@@ -217,6 +217,8 @@ export const ImageGallery = ({ category, currentTab, isWideScreen }: ImageGaller
         return () => document.removeEventListener("contextmenu", disableContextMenu);
     }, []);
 
+    const MotionImg = motion.img;
+
     return (
         <Box w="100%" h="100%">
             {selectedIndex !== null && (
@@ -261,14 +263,17 @@ export const ImageGallery = ({ category, currentTab, isWideScreen }: ImageGaller
                                   onClick={() => handleOpen(index)}
                                   userSelect="none"
                               >
-                                  <Image
+                                  <MotionImg
+                                      key={index}
                                       src={image}
                                       alt={`Image ${index}`}
+                                      className="masonry-item rounded-2xl mb-4 shadow-md hover:scale-[1.03] transition-transform duration-300"
+                                      initial={{ opacity: 0, scale: 0.95 }}
+                                      animate={{ opacity: 1, scale: 1 }}
+                                      transition={{ duration: 0.4, delay: index * 0.05 }}
                                       width="100%"
                                       height="auto"
-                                      borderRadius={10}
-                                      draggable={false}
-                                      pointerEvents="none"
+                                      draggable="false"
                                   />
                               </Box>
                           ))

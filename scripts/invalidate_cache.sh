@@ -1,7 +1,7 @@
 #!/bin/bash
 
 # AWS CloudFront Distribution ID
-DISTRIBUTION_ID="YOUR_DISTRIBUTION_ID"
+DISTRIBUTION_ID="E4XNCPMP9YR20"
 
 # Invalidation path (cache all files with "/*")
 INVALIDATION_PATH="/*"
