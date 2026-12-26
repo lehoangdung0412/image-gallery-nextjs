@@ -4,17 +4,18 @@ import HamburgerMenu from "@/components/ui/hamburger-menu";
 import { ReactNode } from "react";
 import MobileMenuList from "@/components/ui/mobile-menu-list";
 import { gray200 } from "@/constants/colors";
+import { useRouter } from "next/navigation";
 
 interface MobileLayoutProps {
     children: ReactNode;
     isVisible: boolean;
     isOpenHamburgerMenu: boolean;
     onHamburgerMenuClick: () => void;
-    onMenuItemClick: (item: string) => void;
+    onMenuItemClick?: (item: string) => void;
     activeItem: string | null;
     activeSubItem: string | null;
-    currentTab: string;
-    onCurrentTab: (item: string) => void;
+    currentTab?: string;
+    onCurrentTab?: (item: string) => void;
 }
 
 export const MobileLayout = ({
@@ -28,9 +29,15 @@ export const MobileLayout = ({
     currentTab,
     onCurrentTab,
 }: MobileLayoutProps) => {
+    const router = useRouter();
+
     const handleMenuItemClick = (item: string) => {
-        onMenuItemClick(item);
+        if (onMenuItemClick) {
+            onMenuItemClick(item);
+        }
+
         onHamburgerMenuClick();
+        router.push(`/${item}/${currentTab}`);
     };
 
     return (
@@ -55,7 +62,7 @@ export const MobileLayout = ({
                     <Header
                         isVisible={true}
                         isWideScreen={false}
-                        currentTab={currentTab}
+                        {...(currentTab && onCurrentTab ? { currentTab, onCurrentTab } : {})}
                         onCurrentTab={onCurrentTab}
                         activeItem={activeItem}
                     />

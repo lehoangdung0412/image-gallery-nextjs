@@ -1,16 +1,14 @@
 "use client";
 import { Box, Button, Icon } from "@chakra-ui/react";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { FaVolumeUp } from "react-icons/fa";
 import { TimelineComponent } from "@/components/ui/timeline";
+import { useWindowSize } from "@/hooks/useWindowSize";
+import { SCREEN_BREAKPOINT } from "@/constants/layout";
 
-export default function VideoPage({
-    isWideScreen,
-    onMenuItemClickAction,
-}: {
-    isWideScreen: boolean;
-    onMenuItemClickAction: (menu: string) => void;
-}) {
+export default function VideoPage() {
+    const width = useWindowSize();
+    const isWideScreen = width > SCREEN_BREAKPOINT;
     const videoRef = useRef<HTMLVideoElement | null>(null);
     const [muted, _setMuted] = useState(true); // Start with muted
     const [buttonVisible, setButtonVisible] = useState(true); // Track button visibility
@@ -39,6 +37,10 @@ export default function VideoPage({
             setButtonVisible(false);
         }
     };
+
+    useEffect(() => {
+        console.log("isWideScreen", isWideScreen);
+    }, [isWideScreen]);
 
     return (
         <Box mx="15px" aspectRatio="16/9" maxWidth="100%">
@@ -77,7 +79,7 @@ export default function VideoPage({
                     </Button>
                 )}
             </Box>
-            {!isWideScreen && <TimelineComponent onMenuItemClickAction={onMenuItemClickAction} />}
+            {!isWideScreen && <TimelineComponent />}
         </Box>
     );
 }

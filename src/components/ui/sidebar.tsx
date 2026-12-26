@@ -2,6 +2,8 @@
 import { Box, Button } from "@chakra-ui/react";
 import { VStack } from "@chakra-ui/layout";
 import { MenuContent, MenuItem, MenuRoot, MenuTrigger } from "@/components/ui/menu";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import {
     RiHeartsFill,
     RiHeartsLine,
@@ -40,15 +42,14 @@ import {
     red300,
 } from "@/constants/colors";
 
-const Sidebar = ({
-    onMenuItemClick,
-    activeItem,
-    activeSubItem,
-}: {
-    onMenuItemClick: (menu: string) => void;
-    activeItem: string | null;
-    activeSubItem: string | null;
-}) => {
+const Sidebar = ({ activeItem, activeSubItem }: { activeItem: string | null; activeSubItem: string | null }) => {
+    const pathname = usePathname();
+    const pathParts = pathname.substring(1).split("/");
+    const currentTab = pathParts.length > 1 ? pathParts[1] : "images";
+
+    const getNavUrl = (category: string) => {
+        return `/${category}/${currentTab}`;
+    };
     return (
         <Box
             w="72px"
@@ -66,22 +67,23 @@ const Sidebar = ({
                 <VStack spacing={32} align="center" flex={1}>
                     <MenuRoot open={false}>
                         <MenuTrigger asChild>
-                            <Button
-                                onClick={() => onMenuItemClick(home)}
-                                _hover={{
-                                    bg: green200,
-                                }}
-                                style={{
-                                    padding: "10px",
-                                    background: "white",
-                                }}
-                            >
-                                {activeItem === home ? (
-                                    <RiHomeHeartFill color={green900} />
-                                ) : (
-                                    <RiHomeHeartLine color="black" />
-                                )}
-                            </Button>
+                            <Link href="/" passHref>
+                                <Button
+                                    _hover={{
+                                        bg: green200,
+                                    }}
+                                    style={{
+                                        padding: "10px",
+                                        background: "white",
+                                    }}
+                                >
+                                    {activeItem === home ? (
+                                        <RiHomeHeartFill color={green900} />
+                                    ) : (
+                                        <RiHomeHeartLine color="black" />
+                                    )}
+                                </Button>
+                            </Link>
                         </MenuTrigger>
                     </MenuRoot>
                     <MenuRoot positioning={{ placement: "right-start" }}>
@@ -106,84 +108,90 @@ const Sidebar = ({
                             </Button>
                         </MenuTrigger>
                         <MenuContent bg="white">
-                            <MenuItem
-                                value={maison}
-                                onClick={() => onMenuItemClick(maison)}
-                                color="black"
-                                _hover={{
-                                    bg: red200,
-                                }}
-                                style={{
-                                    background: activeSubItem === maison ? red300 : undefined,
-                                }}
-                            >
-                                Wedding in Maison 10/01/2024
-                            </MenuItem>
-                            <MenuItem
-                                value={groom}
-                                onClick={() => onMenuItemClick(groom)}
-                                color="black"
-                                _hover={{
-                                    bg: red200,
-                                }}
-                                style={{
-                                    background: activeSubItem === groom ? red300 : undefined,
-                                }}
-                            >
-                                Wedding 07/01/2024 (Groom's family)
-                            </MenuItem>
-                            <MenuItem
-                                value={bride}
-                                onClick={() => onMenuItemClick(bride)}
-                                color="black"
-                                _hover={{
-                                    bg: red200,
-                                }}
-                                style={{
-                                    background: activeSubItem === bride ? red300 : undefined,
-                                }}
-                            >
-                                Wedding 07/01/2024 (Bride's family)
-                            </MenuItem>
-                            <MenuItem
-                                value={departure}
-                                onClick={() => onMenuItemClick(departure)}
-                                color="black"
-                                _hover={{
-                                    bg: red200,
-                                }}
-                                style={{
-                                    background: activeSubItem === departure ? red300 : undefined,
-                                }}
-                            >
-                                Wedding 06/01/2024
-                            </MenuItem>
-                            <MenuItem
-                                value={engagement}
-                                onClick={() => onMenuItemClick(engagement)}
-                                color="black"
-                                _hover={{
-                                    bg: red200,
-                                }}
-                                style={{
-                                    background: activeSubItem === engagement ? red300 : undefined,
-                                }}
-                            >
-                                Engagement Ceremony
-                            </MenuItem>
-                            <MenuItem
-                                value={preWedding}
-                                onClick={() => onMenuItemClick(preWedding)}
-                                color="black"
-                                _hover={{
-                                    bg: red200,
-                                }}
-                                style={{
-                                    background: activeSubItem === preWedding ? red300 : undefined,
-                                }}
-                            >
-                                Pre-Wedding
-                            </MenuItem>
+                            <Link href={getNavUrl(maison)} passHref style={{ textDecoration: "none" }}>
+                                <MenuItem
+                                    value={maison}
+                                    color="black"
+                                    _hover={{
+                                        bg: red200,
+                                    }}
+                                    style={{
+                                        background: activeSubItem === maison ? red300 : undefined,
+                                    }}
+                                >
+                                    Wedding in Maison 10/01/2024
+                                </MenuItem>
+                            </Link>
+                            <Link href={getNavUrl(groom)} passHref style={{ textDecoration: "none" }}>
+                                <MenuItem
+                                    value={groom}
+                                    color="black"
+                                    _hover={{
+                                        bg: red200,
+                                    }}
+                                    style={{
+                                        background: activeSubItem === groom ? red300 : undefined,
+                                    }}
+                                >
+                                    Wedding 07/01/2024 (Groom's family)
+                                </MenuItem>
+                            </Link>
+                            <Link href={getNavUrl(bride)} passHref style={{ textDecoration: "none" }}>
+                                <MenuItem
+                                    value={bride}
+                                    color="black"
+                                    _hover={{
+                                        bg: red200,
+                                    }}
+                                    style={{
+                                        background: activeSubItem === bride ? red300 : undefined,
+                                    }}
+                                >
+                                    Wedding 07/01/2024 (Bride's family)
+                                </MenuItem>
+                            </Link>
+                            <Link href={getNavUrl(departure)} passHref style={{ textDecoration: "none" }}>
+                                <MenuItem
+                                    value={departure}
+                                    color="black"
+                                    _hover={{
+                                        bg: red200,
+                                    }}
+                                    style={{
+                                        background: activeSubItem === departure ? red300 : undefined,
+                                    }}
+                                >
+                                    Wedding 06/01/2024
+                                </MenuItem>
+                            </Link>
+                            <Link href={getNavUrl(engagement)} passHref style={{ textDecoration: "none" }}>
+                                <MenuItem
+                                    value={engagement}
+                                    color="black"
+                                    _hover={{
+                                        bg: red200,
+                                    }}
+                                    style={{
+                                        background: activeSubItem === engagement ? red300 : undefined,
+                                    }}
+                                >
+                                    Engagement Ceremony
+                                </MenuItem>
+                            </Link>
+                            <Link href={getNavUrl(preWedding)} passHref style={{ textDecoration: "none" }}>
+                                <MenuItem
+                                    value={preWedding}
+                                    color="black"
+                                    _hover={{
+                                        bg: red200,
+                                    }}
+                                    style={{
+                                        background: activeSubItem === preWedding ? red300 : undefined,
+                                    }}
+                                >
+                                    Pre-Wedding
+                                </MenuItem>
+                            </Link>
                         </MenuContent>
                     </MenuRoot>
                     <MenuRoot positioning={{ placement: "right-start" }}>
@@ -208,71 +216,76 @@ const Sidebar = ({
                             </Button>
                         </MenuTrigger>
                         <MenuContent bg="white">
-                            <MenuItem
-                                value={traveling2025}
-                                onClick={() => onMenuItemClick(traveling2025)}
-                                color="black"
-                                _hover={{
-                                    bg: blue200,
-                                }}
-                                style={{
-                                    background: activeSubItem === traveling2025 ? blue300 : undefined,
-                                }}
-                            >
-                                Traveling in 2025
-                            </MenuItem>
-                            <MenuItem
-                                value={traveling2024}
-                                onClick={() => onMenuItemClick(traveling2024)}
-                                color="black"
-                                _hover={{
-                                    bg: blue200,
-                                }}
-                                style={{
-                                    background: activeSubItem === traveling2024 ? blue300 : undefined,
-                                }}
-                            >
-                                Traveling in 2024
-                            </MenuItem>
-                            <MenuItem
-                                value={traveling2023}
-                                onClick={() => onMenuItemClick(traveling2023)}
-                                color="black"
-                                _hover={{
-                                    bg: blue200,
-                                }}
-                                style={{
-                                    background: activeSubItem === traveling2023 ? blue300 : undefined,
-                                }}
-                            >
-                                Traveling in 2023
-                            </MenuItem>
-                            <MenuItem
-                                value={traveling2022}
-                                onClick={() => onMenuItemClick(traveling2022)}
-                                color="black"
-                                _hover={{
-                                    bg: blue200,
-                                }}
-                                style={{
-                                    background: activeSubItem === traveling2022 ? blue300 : undefined,
-                                }}
-                            >
-                                Traveling in 2022
-                            </MenuItem>
-                            <MenuItem
-                                value={traveling2021}
-                                onClick={() => onMenuItemClick(traveling2021)}
-                                color="black"
-                                _hover={{
-                                    bg: blue200,
-                                }}
-                                style={{
-                                    background: activeSubItem === traveling2021 ? blue300 : undefined,
-                                }}
-                            >
-                                Traveling in 2021
-                            </MenuItem>
+                            <Link href={getNavUrl(traveling2025)} passHref style={{ textDecoration: "none" }}>
+                                <MenuItem
+                                    value={traveling2025}
+                                    color="black"
+                                    _hover={{
+                                        bg: blue200,
+                                    }}
+                                    style={{
+                                        background: activeSubItem === traveling2025 ? blue300 : undefined,
+                                    }}
+                                >
+                                    Traveling in 2025
+                                </MenuItem>
+                            </Link>
+                            <Link href={getNavUrl(traveling2024)} passHref style={{ textDecoration: "none" }}>
+                                <MenuItem
+                                    value={traveling2024}
+                                    color="black"
+                                    _hover={{
+                                        bg: blue200,
+                                    }}
+                                    style={{
+                                        background: activeSubItem === traveling2024 ? blue300 : undefined,
+                                    }}
+                                >
+                                    Traveling in 2024
+                                </MenuItem>
+                            </Link>
+                            <Link href={getNavUrl(traveling2023)} passHref style={{ textDecoration: "none" }}>
+                                <MenuItem
+                                    value={traveling2023}
+                                    color="black"
+                                    _hover={{
+                                        bg: blue200,
+                                    }}
+                                    style={{
+                                        background: activeSubItem === traveling2023 ? blue300 : undefined,
+                                    }}
+                                >
+                                    Traveling in 2023
+                                </MenuItem>
+                            </Link>
+                            <Link href={getNavUrl(traveling2022)} passHref style={{ textDecoration: "none" }}>
+                                <MenuItem
+                                    value={traveling2022}
+                                    color="black"
+                                    _hover={{
+                                        bg: blue200,
+                                    }}
+                                    style={{
+                                        background: activeSubItem === traveling2022 ? blue300 : undefined,
+                                    }}
+                                >
+                                    Traveling in 2022
+                                </MenuItem>
+                            </Link>
+                            <Link href={getNavUrl(traveling2021)} passHref style={{ textDecoration: "none" }}>
+                                <MenuItem
+                                    value={traveling2021}
+                                    color="black"
+                                    _hover={{
+                                        bg: blue200,
+                                    }}
+                                    style={{
+                                        background: activeSubItem === traveling2021 ? blue300 : undefined,
+                                    }}
+                                >
+                                    Traveling in 2021
+                                </MenuItem>
+                            </Link>
                         </MenuContent>
                     </MenuRoot>
                 </VStack>
@@ -298,19 +311,20 @@ const Sidebar = ({
                         </Button>
                     </MenuTrigger>
                     <MenuContent bg="white">
-                        <MenuItem
-                            value={settings}
-                            onClick={() => onMenuItemClick(settings)}
-                            color="black"
-                            _hover={{
-                                bg: gray300,
-                            }}
-                            style={{
-                                background: activeSubItem === settings ? bluegray300 : undefined,
-                            }}
-                        >
-                            This is Settings demo
-                        </MenuItem>
+                        <Link href="/settings" passHref style={{ textDecoration: "none" }}>
+                            <MenuItem
+                                value={settings}
+                                color="black"
+                                _hover={{
+                                    bg: gray300,
+                                }}
+                                style={{
+                                    background: activeSubItem === settings ? bluegray300 : undefined,
+                                }}
+                            >
+                                This is Settings demo
+                            </MenuItem>
+                        </Link>
                     </MenuContent>
                 </MenuRoot>
             </VStack>

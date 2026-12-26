@@ -1,19 +1,20 @@
 "use client";
 import { Text, Timeline } from "@chakra-ui/react";
 import { LuCheck } from "react-icons/lu";
-import { bride, departure, engagement, groom, maison, preWedding } from "@/constants";
+import { bride, departure, engagement, groom, maison, preWedding, imagesTab } from "@/constants";
 import { green900 } from "@/constants/colors";
 import React, { JSX } from "react";
+import { useRouter } from "next/navigation";
 
 const TimelineEvent = ({
-    onMenuItemClick,
+    router,
     eventName,
     eventDate,
     eventDetail,
     icon,
     menuItem,
 }: {
-    onMenuItemClick: (menu: string) => void;
+    router: ReturnType<typeof useRouter>;
     eventName: string;
     eventDate: string;
     eventDetail: React.ReactNode;
@@ -29,7 +30,7 @@ const TimelineEvent = ({
         </Timeline.Connector>
         <Timeline.Content>
             <Timeline.Title
-                onClick={() => onMenuItemClick(menuItem)}
+                onClick={() => router.push(`/${menuItem}/${imagesTab}`)}
                 cursor="pointer"
                 fontWeight="bold"
                 color={green900}
@@ -44,11 +45,13 @@ const TimelineEvent = ({
     </Timeline.Item>
 );
 
-export const TimelineComponent = ({ onMenuItemClickAction }: { onMenuItemClickAction: (menu: string) => void }) => {
+export const TimelineComponent = () => {
+    const router = useRouter();
+
     return (
         <Timeline.Root px="15px" mt="20px" color="black" alignItems="center">
             <TimelineEvent
-                onMenuItemClick={onMenuItemClickAction}
+                router={router}
                 eventName="Wedding at Maison De Charme"
                 eventDate="10th Jan 2024"
                 eventDetail={
@@ -66,7 +69,7 @@ export const TimelineComponent = ({ onMenuItemClickAction }: { onMenuItemClickAc
                 menuItem={maison}
             />
             <TimelineEvent
-                onMenuItemClick={onMenuItemClickAction}
+                router={router}
                 eventName="Wedding ceremony at the groom's house"
                 eventDate="7th Jan 2024"
                 eventDetail={
@@ -81,7 +84,7 @@ export const TimelineComponent = ({ onMenuItemClickAction }: { onMenuItemClickAc
                 menuItem={groom}
             />
             <TimelineEvent
-                onMenuItemClick={onMenuItemClickAction}
+                router={router}
                 eventName="Wedding ceremony at the bride's house"
                 eventDate="7th Jan 2024"
                 eventDetail={
@@ -98,7 +101,7 @@ export const TimelineComponent = ({ onMenuItemClickAction }: { onMenuItemClickAc
                 menuItem={bride}
             />
             <TimelineEvent
-                onMenuItemClick={onMenuItemClickAction}
+                router={router}
                 eventName="Bride's departure ceremony"
                 eventDate="6th Jan 2024"
                 eventDetail="We are deeply grateful to our families, friends, and everyone who has supported us along the way"
@@ -106,7 +109,7 @@ export const TimelineComponent = ({ onMenuItemClickAction }: { onMenuItemClickAc
                 menuItem={departure}
             />
             <TimelineEvent
-                onMenuItemClick={onMenuItemClickAction}
+                router={router}
                 eventName="Engagement ceremony wedding"
                 eventDate="23rd Jul 2023"
                 eventDetail={
@@ -123,7 +126,7 @@ export const TimelineComponent = ({ onMenuItemClickAction }: { onMenuItemClickAc
                 menuItem={engagement}
             />
             <TimelineEvent
-                onMenuItemClick={onMenuItemClickAction}
+                router={router}
                 eventName="Pre-wedding"
                 eventDate="22nd Apr 2023"
                 eventDetail="A meaningful pre-wedding photoshoot trip in Đà Lạt by motorbike, and also the longest motorbike journey we've ever taken."

@@ -1,4 +1,4 @@
-export const home = "home";
+export const home = "";
 export const maison = "maison-10012024-wedding";
 export const groom = "groom-07012024-wedding";
 export const bride = "bride-07012024-wedding";

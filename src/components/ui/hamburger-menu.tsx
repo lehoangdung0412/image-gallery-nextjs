@@ -2,16 +2,24 @@
 import { Box, Button } from "@chakra-ui/react";
 import { RxHamburgerMenu } from "react-icons/rx";
 import { AiOutlineClose } from "react-icons/ai";
+import NextLink from "next/link";
+import { ReactNode } from "react";
+
+type HamburgerMenuProps = {
+    isVisible: boolean;
+    onHamburgerMenuClick: (open: boolean) => void;
+    isOpenHamburgerMenu: boolean;
+    linkHref?: string;
+    children?: ReactNode;
+};
 
 const HamburgerMenu = ({
     isVisible,
     onHamburgerMenuClick,
     isOpenHamburgerMenu,
-}: {
-    isVisible: boolean;
-    onHamburgerMenuClick: (open: boolean) => void;
-    isOpenHamburgerMenu: boolean;
-}) => {
+    linkHref,
+    children,
+}: HamburgerMenuProps) => {
     const handleClick = () => {
         onHamburgerMenuClick(!isOpenHamburgerMenu);
     };
@@ -21,8 +29,8 @@ const HamburgerMenu = ({
         _focus: { outline: "none" },
         padding: "10px",
         background: "white",
-        transition: "transform 0.3s ease-in-out", // Add smooth transition for transform
-        transform: isOpenHamburgerMenu ? "rotate(90deg)" : "rotate(0deg)", // Rotate icon on click
+        transition: "transform 0.3s ease-in-out",
+        transform: isOpenHamburgerMenu ? "rotate(90deg)" : "rotate(0deg)",
     };
 
     return (
@@ -41,9 +49,19 @@ const HamburgerMenu = ({
             transition="transform 0.1s ease-in-out"
             transform={isVisible ? "translateY(0)" : "translateY(-100%)"}
         >
-            <Button onClick={handleClick} {...buttonStyles}>
-                {icon}
-            </Button>
+            {linkHref ? (
+                <NextLink href={linkHref} passHref legacyBehavior>
+                    <a tabIndex={-1}>
+                        <Button aria-label="Go to link" {...buttonStyles}>
+                            {children ?? icon}
+                        </Button>
+                    </a>
+                </NextLink>
+            ) : (
+                <Button onClick={handleClick} {...buttonStyles}>
+                    {children ?? icon}
+                </Button>
+            )}
         </Box>
     );
 };

@@ -7,26 +7,25 @@ interface DesktopLayoutProps {
     children: ReactNode;
     activeItem: string | null;
     activeSubItem: string | null;
-    onMenuItemClick: (item: string) => void;
-    currentTab: string;
-    onCurrentTab: (item: string) => void;
+    onMenuItemClick?: (item: string) => void; // Optional for routing-based navigation
+    currentTab?: string;
+    onCurrentTab?: (item: string) => void; // Optional for routing-based navigation
 }
 
 export const DesktopLayout = ({
     children,
     activeItem,
     activeSubItem,
-    onMenuItemClick,
     currentTab,
     onCurrentTab,
 }: DesktopLayoutProps) => {
     return (
         <Box display="flex">
-            <Sidebar onMenuItemClick={onMenuItemClick} activeItem={activeItem} activeSubItem={activeSubItem} />
+            <Sidebar activeItem={activeItem} activeSubItem={activeSubItem} />
             <Header
                 isVisible={true}
                 isWideScreen={true}
-                currentTab={currentTab}
+                {...(currentTab && onCurrentTab ? { currentTab, onCurrentTab } : {})}
                 onCurrentTab={onCurrentTab}
                 activeItem={activeItem}
             />

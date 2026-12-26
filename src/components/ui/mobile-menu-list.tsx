@@ -36,6 +36,8 @@ import {
     RiSettings5Fill,
     RiSettings5Line,
 } from "react-icons/ri";
+import { usePathname } from "next/navigation";
+import Link from "next/link";
 
 interface MobileMenuListProps {
     activeItem: string | null;
@@ -44,25 +46,34 @@ interface MobileMenuListProps {
 }
 
 const MobileMenuList = ({ activeItem, activeSubItem, handleMenuItemClick }: MobileMenuListProps) => {
+    const pathname = usePathname();
+    const pathParts = pathname.substring(1).split("/");
+    const currentTab = pathParts.length > 1 ? pathParts[1] : "images";
+
+    const getNavUrl = (category: string) => {
+        return `/${category}/${currentTab}`;
+    };
+
     return (
         <List.Root mx="25px" my="5px" variant="plain" align="center">
             <List.Item>
-                <Button
-                    onClick={() => handleMenuItemClick(home)}
-                    _hover={{
-                        bg: green200,
-                    }}
-                    bg={activeItem === home ? green300 : "white"}
-                    p="10px"
-                    w="86vw"
-                    display="flex"
-                    justifyContent="flex-start"
-                >
-                    {activeItem === home ? <RiHomeHeartFill color={green900} /> : <RiHomeHeartLine color="black" />}
-                    <Text mx="15px" fontSize="md" fontWeight="semibold" color="black">
-                        Home
-                    </Text>
-                </Button>
+                <Link href="/" passHref>
+                    <Button
+                        _hover={{
+                            bg: green200,
+                        }}
+                        bg={activeItem === home ? green300 : "white"}
+                        p="10px"
+                        w="86vw"
+                        display="flex"
+                        justifyContent="flex-start"
+                    >
+                        {activeItem === home ? <RiHomeHeartFill color={green900} /> : <RiHomeHeartLine color="black" />}
+                        <Text mx="15px" fontSize="md" fontWeight="semibold" color="black">
+                            Home
+                        </Text>
+                    </Button>
+                </Link>
             </List.Item>
             <List.Item>
                 <Box>
@@ -82,85 +93,91 @@ const MobileMenuList = ({ activeItem, activeSubItem, handleMenuItemClick }: Mobi
                         </Text>
                     </Button>
                     <List.Root ps="38px">
-                        <Button
-                            value={maison}
-                            onClick={() => handleMenuItemClick(maison)}
-                            color="black"
-                            _hover={{
-                                bg: red200,
-                            }}
-                            bg={activeSubItem === maison ? red300 : "white"}
-                            w="77vw"
-                            display="flex"
-                            justifyContent="flex-start"
-                        >
-                            Wedding in Maison 10/01/2024
-                        </Button>
-                        <Button
-                            value={groom}
-                            onClick={() => handleMenuItemClick(groom)}
-                            color="black"
-                            _hover={{
-                                bg: red200,
-                            }}
-                            bg={activeSubItem === groom ? red300 : "white"}
-                            display="flex"
-                            justifyContent="flex-start"
-                        >
-                            Wedding 07/01/2024 (Groom's family)
-                        </Button>
-                        <Button
-                            value={bride}
-                            onClick={() => handleMenuItemClick(bride)}
-                            color="black"
-                            _hover={{
-                                bg: red200,
-                            }}
-                            bg={activeSubItem === bride ? red300 : "white"}
-                            display="flex"
-                            justifyContent="flex-start"
-                        >
-                            Wedding 07/01/2024 (Bride's family)
-                        </Button>
-                        <Button
-                            value={departure}
-                            onClick={() => handleMenuItemClick(departure)}
-                            color="black"
-                            _hover={{
-                                bg: red200,
-                            }}
-                            bg={activeSubItem === departure ? red300 : "white"}
-                            display="flex"
-                            justifyContent="flex-start"
-                        >
-                            Wedding 06/01/2024
-                        </Button>
-                        <Button
-                            value={engagement}
-                            onClick={() => handleMenuItemClick(engagement)}
-                            color="black"
-                            _hover={{
-                                bg: red200,
-                            }}
-                            bg={activeSubItem === engagement ? red300 : "white"}
-                            display="flex"
-                            justifyContent="flex-start"
-                        >
-                            Engagement Ceremony
-                        </Button>
-                        <Button
-                            value={preWedding}
-                            onClick={() => handleMenuItemClick(preWedding)}
-                            color="black"
-                            _hover={{
-                                bg: red200,
-                            }}
-                            bg={activeSubItem === preWedding ? red300 : "white"}
-                            display="flex"
-                            justifyContent="flex-start"
-                        >
-                            Pre-Wedding
-                        </Button>
+                        <Link href={getNavUrl(maison)} passHref style={{ textDecoration: "none" }}>
+                            <Button
+                                value={maison}
+                                color="black"
+                                _hover={{
+                                    bg: red200,
+                                }}
+                                bg={activeSubItem === maison ? red300 : "white"}
+                                w="77vw"
+                                display="flex"
+                                justifyContent="flex-start"
+                            >
+                                Wedding in Maison 10/01/2024
+                            </Button>
+                        </Link>
+                        <Link href={getNavUrl(groom)} passHref style={{ textDecoration: "none" }}>
+                            <Button
+                                value={groom}
+                                color="black"
+                                _hover={{
+                                    bg: red200,
+                                }}
+                                bg={activeSubItem === groom ? red300 : "white"}
+                                display="flex"
+                                justifyContent="flex-start"
+                            >
+                                Wedding 07/01/2024 (Groom's family)
+                            </Button>
+                        </Link>
+                        <Link href={getNavUrl(bride)} passHref style={{ textDecoration: "none" }}>
+                            <Button
+                                value={bride}
+                                color="black"
+                                _hover={{
+                                    bg: red200,
+                                }}
+                                bg={activeSubItem === bride ? red300 : "white"}
+                                display="flex"
+                                justifyContent="flex-start"
+                            >
+                                Wedding 07/01/2024 (Bride's family)
+                            </Button>
+                        </Link>
+                        <Link href={getNavUrl(departure)} passHref style={{ textDecoration: "none" }}>
+                            <Button
+                                value={departure}
+                                color="black"
+                                _hover={{
+                                    bg: red200,
+                                }}
+                                bg={activeSubItem === departure ? red300 : "white"}
+                                display="flex"
+                                justifyContent="flex-start"
+                            >
+                                Wedding 06/01/2024
+                            </Button>
+                        </Link>
+                        <Link href={getNavUrl(engagement)} passHref style={{ textDecoration: "none" }}>
+                            <Button
+                                value={engagement}
+                                color="black"
+                                _hover={{
+                                    bg: red200,
+                                }}
+                                bg={activeSubItem === engagement ? red300 : "white"}
+                                display="flex"
+                                justifyContent="flex-start"
+                            >
+                                Engagement Ceremony
+                            </Button>
+                        </Link>
+                        <Link href={getNavUrl(preWedding)} passHref style={{ textDecoration: "none" }}>
+                            <Button
+                                value={preWedding}
+                                color="black"
+                                _hover={{
+                                    bg: red200,
+                                }}
+                                bg={activeSubItem === preWedding ? red300 : "white"}
+                                display="flex"
+                                justifyContent="flex-start"
+                            >
+                                Pre-Wedding
+                            </Button>
+                        </Link>
                     </List.Root>
                 </Box>
             </List.Item>
@@ -182,76 +199,81 @@ const MobileMenuList = ({ activeItem, activeSubItem, handleMenuItemClick }: Mobi
                         </Text>
                     </Button>
                     <List.Root ps="38px">
-                        <Button
-                            value={traveling2025}
-                            onClick={() => handleMenuItemClick(traveling2025)}
-                            color="black"
-                            _hover={{
-                                bg: blue200,
-                            }}
-                            bg={activeSubItem === traveling2025 ? blue300 : "white"}
-                            w="77vw"
-                            display="flex"
-                            justifyContent="flex-start"
-                        >
-                            Traveling in 2025
-                        </Button>
-                        <Button
-                            value={traveling2024}
-                            onClick={() => handleMenuItemClick(traveling2024)}
-                            color="black"
-                            _hover={{
-                                bg: blue200,
-                            }}
-                            bg={activeSubItem === traveling2024 ? blue300 : "white"}
-                            w="77vw"
-                            display="flex"
-                            justifyContent="flex-start"
-                        >
-                            Traveling in 2024
-                        </Button>
-                        <Button
-                            value={traveling2023}
-                            onClick={() => handleMenuItemClick(traveling2023)}
-                            color="black"
-                            _hover={{
-                                bg: blue200,
-                            }}
-                            bg={activeSubItem === traveling2023 ? blue300 : "white"}
-                            w="77vw"
-                            display="flex"
-                            justifyContent="flex-start"
-                        >
-                            Traveling in 2023
-                        </Button>
-                        <Button
-                            value={traveling2022}
-                            onClick={() => handleMenuItemClick(traveling2022)}
-                            color="black"
-                            _hover={{
-                                bg: blue200,
-                            }}
-                            bg={activeSubItem === traveling2022 ? blue300 : "white"}
-                            w="77vw"
-                            display="flex"
-                            justifyContent="flex-start"
-                        >
-                            Traveling in 2022
-                        </Button>
-                        <Button
-                            value={traveling2021}
-                            onClick={() => handleMenuItemClick(traveling2021)}
-                            color="black"
-                            _hover={{
-                                bg: blue200,
-                            }}
-                            bg={activeSubItem === traveling2021 ? blue300 : "white"}
-                            w="77vw"
-                            display="flex"
-                            justifyContent="flex-start"
-                        >
-                            Traveling in 2021
-                        </Button>
+                        <Link href={getNavUrl(traveling2025)} passHref style={{ textDecoration: "none" }}>
+                            <Button
+                                value={traveling2025}
+                                color="black"
+                                _hover={{
+                                    bg: blue200,
+                                }}
+                                bg={activeSubItem === traveling2025 ? blue300 : "white"}
+                                w="77vw"
+                                display="flex"
+                                justifyContent="flex-start"
+                            >
+                                Traveling in 2025
+                            </Button>
+                        </Link>
+                        <Link href={getNavUrl(traveling2024)} passHref style={{ textDecoration: "none" }}>
+                            <Button
+                                value={traveling2024}
+                                color="black"
+                                _hover={{
+                                    bg: blue200,
+                                }}
+                                bg={activeSubItem === traveling2024 ? blue300 : "white"}
+                                w="77vw"
+                                display="flex"
+                                justifyContent="flex-start"
+                            >
+                                Traveling in 2024
+                            </Button>
+                        </Link>
+                        <Link href={getNavUrl(traveling2023)} passHref style={{ textDecoration: "none" }}>
+                            <Button
+                                value={traveling2023}
+                                color="black"
+                                _hover={{
+                                    bg: blue200,
+                                }}
+                                bg={activeSubItem === traveling2023 ? blue300 : "white"}
+                                w="77vw"
+                                display="flex"
+                                justifyContent="flex-start"
+                            >
+                                Traveling in 2023
+                            </Button>
+                        </Link>
+                        <Link href={getNavUrl(traveling2022)} passHref style={{ textDecoration: "none" }}>
+                            <Button
+                                value={traveling2022}
+                                color="black"
+                                _hover={{
+                                    bg: blue200,
+                                }}
+                                bg={activeSubItem === traveling2022 ? blue300 : "white"}
+                                w="77vw"
+                                display="flex"
+                                justifyContent="flex-start"
+                            >
+                                Traveling in 2022
+                            </Button>
+                        </Link>
+                        <Link href={getNavUrl(traveling2021)} passHref style={{ textDecoration: "none" }}>
+                            <Button
+                                value={traveling2021}
+                                color="black"
+                                _hover={{
+                                    bg: blue200,
+                                }}
+                                bg={activeSubItem === traveling2021 ? blue300 : "white"}
+                                w="77vw"
+                                display="flex"
+                                justifyContent="flex-start"
+                            >
+                                Traveling in 2021
+                            </Button>
+                        </Link>
                     </List.Root>
                 </Box>
             </List.Item>
@@ -277,20 +299,21 @@ const MobileMenuList = ({ activeItem, activeSubItem, handleMenuItemClick }: Mobi
                         </Text>
                     </Button>
                     <List.Root ps="38px">
-                        <Button
-                            value={settings}
-                            onClick={() => handleMenuItemClick(settings)}
-                            color="black"
-                            _hover={{
-                                bg: gray300,
-                            }}
-                            bg={activeSubItem === settings ? bluegray300 : "white"}
-                            w="77vw"
-                            display="flex"
-                            justifyContent="flex-start"
-                        >
-                            This is Settings demo
-                        </Button>
+                        <Link href={getNavUrl(settings)} passHref style={{ textDecoration: "none" }}>
+                            <Button
+                                value={settings}
+                                color="black"
+                                _hover={{
+                                    bg: gray300,
+                                }}
+                                bg={activeSubItem === settings ? bluegray300 : "white"}
+                                w="77vw"
+                                display="flex"
+                                justifyContent="flex-start"
+                            >
+                                This is Settings demo
+                            </Button>
+                        </Link>
                     </List.Root>
                 </Box>
             </List.Item>
